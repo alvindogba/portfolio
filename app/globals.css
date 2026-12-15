@@ -20,7 +20,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    @apply m-0 bg-ink-base text-paper font-inter text-[17px] leading-[1.65] antialiased overflow-x-hidden;
+    @apply m-0 bg-ink-base text-paper font-inter text-fluid-base leading-[1.65] antialiased overflow-x-hidden;
     text-rendering: optimizeLegibility;
   }
 
@@ -48,19 +48,19 @@
   }
 
   .eyebrow {
-    @apply font-mono text-[13px] tracking-[0.06em] text-accent mb-4;
+    @apply font-mono text-fluid-xs tracking-[0.06em] text-accent mb-4;
   }
 
   .section-title {
-    @apply text-[27px] md:text-[36px] lg:text-[42px] font-space font-bold tracking-tight leading-none;
+    @apply text-fluid-3xl font-space font-bold tracking-tight leading-none;
   }
 
   .lead {
-    @apply text-paper-dim text-[16px] md:text-[17px] lg:text-[19px] max-w-[60ch];
+    @apply text-paper-dim text-fluid-lg max-w-[60ch];
   }
 
   .mono {
-    @apply font-mono text-[13px] tracking-[0.04em] text-paper-faint;
+    @apply font-mono text-fluid-xs tracking-[0.04em] text-paper-faint;
   }
 }
 

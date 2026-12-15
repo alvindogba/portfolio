@@ -18,12 +18,12 @@ export default function Skills() {
                 key={group}
                 className="bg-tone-raised p-[20px_22px] transition-[background,box-shadow] duration-200 ease-site hover:bg-ink-raised hover:shadow-[inset_3px_0_0_var(--accent)]"
               >
-                <h3 className="font-mono text-[12px] font-normal tracking-[0.08em] text-accent mb-[11px]">
+                <h3 className="font-mono text-fluid-xs leading-none font-normal tracking-[0.08em] text-accent mb-[11px]">
                   {group}
                 </h3>
                 <ul className="list-none m-0 p-0">
                   {items.map((it) => (
-                    <li key={it} className="text-paper-dim text-[15px] py-[3px]">
+                    <li key={it} className="text-paper-dim text-fluid-sm py-[3px]">
                       {it}
                     </li>
                   ))}

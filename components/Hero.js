@@ -44,7 +44,7 @@ export default function Hero() {
 
           <motion.h1
             variants={reduced ? undefined : item}
-            className="text-[34px] md:text-[48px] lg:text-[62px]"
+            className="text-fluid-4xl leading-none"
           >
             {profile.name}
           </motion.h1>
@@ -62,13 +62,13 @@ export default function Hero() {
           >
             <a
               href="#work"
-              className="inline-block px-[26px] py-3 bg-accent text-ink-base font-space font-bold text-[15px] rounded-[6px] tracking-[-0.01em] transition-opacity duration-[180ms] ease-site hover:opacity-[0.82]"
+              className="inline-block px-[26px] py-3 bg-accent text-ink-base font-space font-bold text-fluid-sm rounded-[6px] tracking-[-0.01em] transition-opacity duration-[180ms] ease-site hover:opacity-[0.82]"
             >
               View My Work
             </a>
             <a
               href="#contact"
-              className="inline-block px-[26px] py-3 border border-ink-line text-paper-dim font-space font-[500] text-[15px] rounded-[6px] transition-[border-color,color] duration-200 ease-site hover:border-paper-dim hover:text-paper"
+              className="inline-block px-[26px] py-3 border border-ink-line text-paper-dim font-space font-[500] text-fluid-sm rounded-[6px] transition-[border-color,color] duration-200 ease-site hover:border-paper-dim hover:text-paper"
             >
               Get In Touch
             </a>

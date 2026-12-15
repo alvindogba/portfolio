@@ -4,7 +4,7 @@ import Curve from "./Curve";
 
 export default function ExperienceAndCerts() {
   return (
-    <section id="experience" className="relative wave-valley bg-ink-base py-10 md:py-14 lg:py-[72px]">
+    <section id="experience" className="relative wave-valley bg-ink-base py-10 md:py-14 lg:py-[72px] ">
       <Curve variant="valley" />
       <div className="container grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-8 md:gap-10 lg:gap-[60px]">
         <Reveal>
@@ -17,10 +17,10 @@ export default function ExperienceAndCerts() {
               >
                 <div className="flex justify-between items-baseline gap-4 flex-wrap">
                   <div>
-                    <div className="font-space font-bold text-[19px]">{x.role}</div>
-                    <div className="text-paper-dim text-[15px] mt-[2px]">{x.org}</div>
+                    <div className="font-space font-bold text-fluid-lg">{x.role}</div>
+                    <div className="text-paper-dim text-fluid-sm mt-[2px]">{x.org}</div>
                   </div>
-                  <div className="font-mono text-[12px] text-paper-faint whitespace-nowrap">
+                  <div className="font-mono text-fluid-xs text-paper-faint whitespace-nowrap">
                     {x.period}
                   </div>
                 </div>
@@ -28,7 +28,7 @@ export default function ExperienceAndCerts() {
                   {x.points.map((pt, i) => (
                     <li
                       key={i}
-                      className="relative pl-[18px] text-paper-dim text-[15px] mb-2 before:content-[''] before:absolute before:left-0 before:top-[11px] before:w-[6px] before:h-px before:bg-accent"
+                      className="relative pl-[18px] text-paper-dim text-fluid-sm mb-2 before:content-[''] before:absolute before:left-0 before:top-[11px] before:w-[6px] before:h-px before:bg-accent"
                     >
                       {pt}
                     </li>
@@ -47,8 +47,8 @@ export default function ExperienceAndCerts() {
                 key={name}
                 className="border-t border-ink-line py-[15px] first:border-t-0 first:pt-0"
               >
-                <div className="font-[500] text-[15px]">{name}</div>
-                <div className="text-paper-faint text-[14px]">{detail}</div>
+                <div className="font-[500] text-fluid-sm">{name}</div>
+                <div className="text-paper-faint text-fluid-sm">{detail}</div>
               </div>
             ))}
           </div>

@@ -34,16 +34,16 @@ export default function Projects() {
                 </div>
 
                 <div>
-                  <p className="text-paper-faint text-[14px]">{p.kind}</p>
-                  <h3 className="text-[25px] md:text-[32px] lg:text-[38px] font-space font-bold tracking-tight leading-none mb-[6px]">
+                  <p className="text-paper-faint text-fluid-sm">{p.kind}</p>
+                  <h3 className="text-fluid-2xl font-space font-bold tracking-tight leading-none mb-[6px]">
                     {p.title}
                   </h3>
                   <p className="mono mt-1">
                     {p.id} · {p.index}
                   </p>
 
-                  <p className="text-paper-dim mt-4 mb-4">{p.summary}</p>
-                  <p className="text-[14px] text-paper-dim mb-4">
+                  <p className="text-fluid-base text-paper-dim mt-4 mb-4">{p.summary}</p>
+                  <p className="text-fluid-sm text-paper-dim mb-4">
                     Role: <strong className="text-paper font-[500]">{p.role}</strong>
                   </p>
 
@@ -54,20 +54,20 @@ export default function Projects() {
                           key={key}
                           className="bg-ink-raised border border-ink-line rounded-[6px] p-[10px_14px]"
                         >
-                          <div className="font-space font-bold text-[22px]">{val}</div>
-                          <div className="text-[12px] text-paper-faint">{key}</div>
+                          <div className="font-space font-bold text-fluid-lg">{val}</div>
+                          <div className="text-fluid-xs text-paper-faint">{key}</div>
                         </div>
                       ))}
                     </div>
                   )}
 
-                  <p className="font-mono text-[13px] text-paper-faint tracking-[0.02em]">
+                  <p className="font-mono text-fluid-xs text-paper-faint tracking-[0.02em]">
                     {p.stack.join("  ·  ")}
                   </p>
 
                   {p.link && (
                     <a
-                      className="inline-block mt-4 text-[14px] text-accent border-b border-transparent transition-[border-color] duration-[180ms] ease-site hover:border-accent"
+                      className="inline-block mt-4 text-fluid-sm text-accent border-b border-transparent transition-[border-color] duration-[180ms] ease-site hover:border-accent"
                       href={p.link}
                       target="_blank"
                       rel="noreferrer"

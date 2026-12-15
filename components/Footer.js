@@ -10,7 +10,7 @@ export default function Footer() {
         </span>
         <nav className="flex gap-6">
           <a
-            className="text-[14px] text-paper-dim transition-colors duration-[180ms] ease-site hover:text-accent"
+            className="text-fluid-sm text-paper-dim transition-colors duration-[180ms] ease-site hover:text-accent"
             href={profile.links.github}
             target="_blank"
             rel="noreferrer"
@@ -18,7 +18,7 @@ export default function Footer() {
             GitHub
           </a>
           <a
-            className="text-[14px] text-paper-dim transition-colors duration-[180ms] ease-site hover:text-accent"
+            className="text-fluid-sm text-paper-dim transition-colors duration-[180ms] ease-site hover:text-accent"
             href={profile.links.linkedin}
             target="_blank"
             rel="noreferrer"
@@ -26,7 +26,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            className="text-[14px] text-paper-dim transition-colors duration-[180ms] ease-site hover:text-accent"
+            className="text-fluid-sm text-paper-dim transition-colors duration-[180ms] ease-site hover:text-accent"
             href={profile.links.resume}
           >
             Résumé
