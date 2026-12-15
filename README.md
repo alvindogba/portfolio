@@ -20,13 +20,13 @@ npm run build
 npm run start
 ```
 
-## How to make it yours
+## Architecture
 
 Almost everything lives in **two places** — you rarely touch the components.
 
 1. **Text & data:** `lib/content.js`
-   - Your name, role, email, and links (replace the placeholder GitHub /
-     LinkedIn / email).
+   - My name, role, email, and links:  GitHub /
+     LinkedIn / email.
    - The About paragraphs, projects, skills, experience, and certifications.
    - Verify the Nemis metrics before publishing.
 
