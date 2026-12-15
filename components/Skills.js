@@ -12,7 +12,7 @@ export default function Skills() {
           <h2 className="section-title">What I build with.</h2>
         </Reveal>
         <Reveal>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-px bg-ink-line border border-ink-line rounded-[8px] overflow-hidden mt-[30px]">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-ink-line border border-ink-line rounded-[8px] overflow-hidden mt-[30px]">
             {skills.map(([group, items]) => (
               <div
                 key={group}
