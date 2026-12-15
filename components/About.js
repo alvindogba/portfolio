@@ -4,7 +4,7 @@ import Curve from "./Curve";
 
 export default function About() {
   return (
-    <section id="about" className="relative wave-arch bg-tone-raised py-10 md:py-14 lg:py-[72px] mb-6">
+    <section id="about" className="relative  bg-tone-raised py-10 md:py-14 lg:py-[72px] mb-6">
      
       <div className="container">
         <Reveal>
