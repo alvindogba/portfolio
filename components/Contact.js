@@ -1,22 +1,20 @@
 import { profile } from "@/lib/content";
 import Reveal from "./Reveal";
-import Curve from "./Curve";
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative wave-valley bg-tone-raised py-10 md:py-14 lg:py-[72px]">
+    <section id="contact" className="bg-tone-raised py-10 md:py-14 lg:py-[72px]">
      
       <div className="container">
         <Reveal>
-          <p className="eyebrow">contact</p>
-          <h2 className="text-fluid-4xl font-space font-bold tracking-tight leading-none">
+          <h2 className="text-fluid-4xl">
             Let&rsquo;s build something that ships.
           </h2>
           <p className="lead mt-4">
             Open to full-stack roles and serious freelance work. The fastest way to reach me is email.
           </p>
           <a
-            className="inline-block mt-[18px] font-space font-bold text-fluid-xl text-accent border-b border-transparent transition-[border-color] duration-200 ease-site hover:border-accent"
+            className="inline-block mt-[18px] font-semibold text-fluid-xl text-accent border-b border-transparent transition-[border-color] duration-200 ease-site hover:border-accent"
             href={`mailto:${profile.email}`}
           >
             {profile.email}

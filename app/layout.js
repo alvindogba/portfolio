@@ -1,12 +1,12 @@
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Public_Sans } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/lib/content";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const space = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-space" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-inter" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+// One family for everything: Public Sans (the US Web Design System typeface),
+// loaded as a variable font so every weight from 100–900 is available.
+const sans = Public_Sans({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
 
 export const metadata = {
   title: `${profile.name} — ${profile.role}`,
@@ -20,7 +20,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${space.variable} ${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>
         <Nav />
         <main>{children}</main>

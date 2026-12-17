@@ -31,17 +31,11 @@ export default function Hero() {
       <div className="container grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-16 items-center">
         {/* Text column — staggered children */}
         <motion.div
+          className="flex flex-col gap-4 justify-center"
           variants={reduced ? undefined : container}
           initial={reduced ? false : "hidden"}
           animate={reduced ? false : "show"}
         >
-          <motion.p
-            variants={reduced ? undefined : item}
-            className="eyebrow"
-          >
-            {profile.eyebrow}
-          </motion.p>
-
           <motion.h1
             variants={reduced ? undefined : item}
             className="text-fluid-4xl leading-none"
@@ -62,13 +56,13 @@ export default function Hero() {
           >
             <a
               href="#work"
-              className="inline-block px-[26px] py-3 bg-accent text-ink-base font-space font-bold text-fluid-sm rounded-[6px] tracking-[-0.01em] transition-opacity duration-[180ms] ease-site hover:opacity-[0.82]"
+              className="inline-block px-[26px] py-3 bg-accent text-ink-base font-semibold text-fluid-sm rounded-[6px] transition-opacity duration-[180ms] ease-site hover:opacity-[0.82]"
             >
               View My Work
             </a>
             <a
               href="#contact"
-              className="inline-block px-[26px] py-3 border border-ink-line text-paper-dim font-space font-[500] text-fluid-sm rounded-[6px] transition-[border-color,color] duration-200 ease-site hover:border-paper-dim hover:text-paper"
+              className="inline-block px-[26px] py-3 border border-ink-line text-paper-dim font-medium text-fluid-sm rounded-[6px] transition-[border-color,color] duration-200 ease-site hover:border-paper-dim hover:text-paper"
             >
               Get In Touch
             </a>
@@ -76,9 +70,9 @@ export default function Hero() {
 
           <motion.p
             variants={reduced ? undefined : item}
-            className="mono mt-5"
+            className="meta mt-5"
           >
-            alvindogba.dev — systems in production
+            {profile.tagline}
           </motion.p>
         </motion.div>
 

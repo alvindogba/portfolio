@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="py-8 bg-ink-base">
       <div className="container flex justify-between items-center gap-5 flex-wrap">
-        <span className="mono">
+        <span className="meta">
           © {year} {profile.name} · Built with Next.js
         </span>
         <nav className="flex gap-6">

@@ -1,15 +1,13 @@
 import { about } from "@/lib/content";
 import Reveal from "./Reveal";
-import Curve from "./Curve";
 
 export default function About() {
   return (
-    <section id="about" className="relative  bg-tone-raised py-10 md:py-14 lg:py-[72px] mb-6">
+    <section id="about" className="bg-tone-raised py-10 md:py-14 lg:py-[72px]">
      
       <div className="container">
         <Reveal>
-          <p className="eyebrow">about</p>
-          <h2 className="section-title mt-2 mb-7">Self-taught. Production-proven.</h2>
+          <h2 className="section-title mb-7">Self-taught. Production-proven.</h2>
           <div className="max-w-[62ch]">
             {about.paragraphs.map((p, i) => (
               <p

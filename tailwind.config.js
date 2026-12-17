@@ -37,9 +37,9 @@ module.exports = {
         accent:        'var(--accent)',
       },
       fontFamily: {
-        space: ['var(--font-space)', 'sans-serif'],
-        inter: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono:  ['var(--font-mono)', 'monospace'],
+        // Public Sans everywhere: headings, body and labels. Weight, size and
+        // colour carry the hierarchy instead of switching typefaces.
+        sans: ['var(--font-sans)', 'system-ui', '-apple-system', '"Segoe UI"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
       },
       /*
        * Fluid type scale (see `fluid` above): sizes in px at 375px → 1280px.

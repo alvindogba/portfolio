@@ -11,7 +11,6 @@
   --paper-dim:   #9aa0a7;
   --paper-faint: #686e76;
   --accent:      #6fa192;
-  --wave-h:      clamp(52px, 7vw, 96px);
 }
 
 @layer base {
@@ -20,8 +19,9 @@
   html { scroll-behavior: smooth; }
 
   body {
-    @apply m-0 bg-ink-base text-paper font-inter text-fluid-base leading-[1.65] antialiased overflow-x-hidden;
+    @apply m-0 bg-ink-base text-paper font-sans font-normal text-fluid-base leading-[1.65] antialiased overflow-x-hidden;
     text-rendering: optimizeLegibility;
+    font-kerning: normal;
   }
 
   ::selection {
@@ -33,9 +33,13 @@
 
   img { @apply block max-w-full; }
 
+  /* Public Sans runs wide at display sizes; a little negative tracking and a
+     line-height just above 1 keep multi-line headings tight but readable. */
   h1, h2, h3 {
-    @apply font-space font-bold tracking-[-0.015em] leading-none m-0;
+    @apply font-sans font-bold tracking-[-0.02em] leading-[1.08] m-0;
   }
+
+  h1 { @apply font-extrabold tracking-[-0.025em]; }
 
   :focus-visible {
     @apply outline outline-2 outline-accent outline-offset-[3px] rounded-sm;
@@ -47,117 +51,17 @@
     @apply max-w-site mx-auto px-[18px] md:px-8 lg:px-11;
   }
 
-  .eyebrow {
-    @apply font-mono text-fluid-xs tracking-[0.06em] text-accent mb-4;
-  }
-
   .section-title {
-    @apply text-fluid-3xl font-space font-bold tracking-tight leading-none;
+    @apply text-fluid-3xl font-bold tracking-[-0.02em] leading-[1.08];
   }
 
   .lead {
     @apply text-paper-dim text-fluid-lg max-w-[60ch];
   }
 
-  .mono {
-    @apply font-mono text-fluid-xs tracking-[0.04em] text-paper-faint;
+  /* Small secondary line (dates, project scope, footer). Tabular figures keep
+     numbers like "15 counties, 80+ districts" evenly spaced. */
+  .meta {
+    @apply text-fluid-sm text-paper-faint tabular-nums;
   }
-}
-
-/* ── Section wave seam: the section paints its OWN curved top edge ─────────── */
-
-/*
- * The wave is part of the section, not an overlay. Each `.wave-*` section gets
- * a ::before that is filled with the section's own background-color and clipped
- * to a wave via a CSS mask. It is translated up by --wave-h so the section's
- * colour bleeds into the previous section along a curve. No floating fill div.
- */
-.wave-arch,
-.wave-valley { position: relative; }
-
-.wave-arch::before,
-.wave-valley::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: var(--wave-h);
-  background-color: inherit;        /* same colour as the section itself */
-  pointer-events: none;
-  z-index: 1;
-  -webkit-mask-image: var(--wave-mask);
-          mask-image: var(--wave-mask);
-  -webkit-mask-size: 100% 100%;
-          mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-          mask-repeat: no-repeat;
-  transform: translateY(-100%);
-  animation: waveBreathe 8s ease-in-out infinite;
-  will-change: transform;
-}
-
-.wave-arch {
-  --wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,80 L0,50 C480,-24 960,-24 1440,50 L1440,80 Z' fill='black'/%3E%3C/svg%3E");
-}
-.wave-valley {
-  --wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,80 L0,2 C480,78 960,78 1440,2 L1440,80 Z' fill='black'/%3E%3C/svg%3E");
-}
-
-/* ── Idle breathing + travelling teal beam ────────────────────────────────── */
-
-/*
- * Gentle organic "breathing". The wave edge (::before) and the beam SVG share
- * the same +5px vertical motion so the glowing border never detaches from the
- * real colour boundary. Both are GPU-composited transforms.
- */
-@keyframes waveBreathe {
-  0%,
-  100% { transform: translateY(-100%); }
-  50%  { transform: translateY(calc(-100% + 5px)); }
-}
-
-@keyframes curveBreathe {
-  0%,
-  100% { transform: translate3d(0, 0, 0); }
-  50%  { transform: translate3d(0, 5px, 0); }
-}
-
-.curve-breathe {
-  animation: curveBreathe 8s ease-in-out infinite;
-  will-change: transform;
-}
-
-/*
- * Travelling beam. pathLength is normalised to 1, so dashoffset runs on a
- * 0..1 scale. Each layer is anchored to the SAME leading edge `p` via
- * offset = dashLength - p, giving a bright core that leads and a soft,
- * fading trail behind it (comet effect). All layers share one duration so
- * they move in perfect lock-step.
- */
-.curve-beam { will-change: stroke-dashoffset; }
-
-@keyframes beamTravelTail {
-  from { stroke-dashoffset: 0.26; }
-  to   { stroke-dashoffset: -0.74; }
-}
-@keyframes beamTravelMid {
-  from { stroke-dashoffset: 0.12; }
-  to   { stroke-dashoffset: -0.88; }
-}
-@keyframes beamTravelCore {
-  from { stroke-dashoffset: 0.04; }
-  to   { stroke-dashoffset: -0.96; }
-}
-
-.curve-beam--tail { animation: beamTravelTail 11s linear infinite; }
-.curve-beam--mid  { animation: beamTravelMid  11s linear infinite; }
-.curve-beam--core { animation: beamTravelCore 11s linear infinite; }
-
-/* Respect reduced-motion: hold everything perfectly still. */
-@media (prefers-reduced-motion: reduce) {
-  .curve-breathe { animation: none; }
-  .wave-arch::before,
-  .wave-valley::before { animation: none; }
-  .curve-beam { animation: none; display: none; }
 }

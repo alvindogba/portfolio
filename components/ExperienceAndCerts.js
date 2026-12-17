@@ -1,26 +1,24 @@
 import { experience, certifications } from "@/lib/content";
 import Reveal from "./Reveal";
-import Curve from "./Curve";
 
 export default function ExperienceAndCerts() {
   return (
-    <section id="experience" className="relative wave-valley bg-ink-base py-10 md:py-14 lg:py-[72px] ">
-      <Curve variant="valley" />
+    <section id="experience" className="bg-ink-base py-10 md:py-14 lg:py-[72px]">
       <div className="container grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-8 md:gap-10 lg:gap-[60px]">
         <Reveal>
           <div>
-            <p className="eyebrow">experience</p>
+            <h2 className="section-title mb-6">Experience</h2>
             {experience.map((x) => (
               <div
                 key={x.role}
-                className="border-t border-ink-line pt-5 mt-5 first:border-t-0 first:mt-0 first:pt-0"
+                className="border-t border-ink-line pt-5 mt-5 first-of-type:border-t-0 first-of-type:mt-0 first-of-type:pt-0"
               >
                 <div className="flex justify-between items-baseline gap-4 flex-wrap">
                   <div>
-                    <div className="font-space font-bold text-fluid-lg">{x.role}</div>
+                    <div className="font-semibold text-fluid-lg">{x.role}</div>
                     <div className="text-paper-dim text-fluid-sm mt-[2px]">{x.org}</div>
                   </div>
-                  <div className="font-mono text-fluid-xs text-paper-faint whitespace-nowrap">
+                  <div className="meta whitespace-nowrap">
                     {x.period}
                   </div>
                 </div>
@@ -41,13 +39,13 @@ export default function ExperienceAndCerts() {
 
         <Reveal delay={80}>
           <div>
-            <p className="eyebrow">certifications</p>
+            <h2 className="section-title mb-6">Certifications</h2>
             {certifications.map(([name, detail]) => (
               <div
                 key={name}
-                className="border-t border-ink-line py-[15px] first:border-t-0 first:pt-0"
+                className="border-t border-ink-line py-[15px] first-of-type:border-t-0 first-of-type:pt-0"
               >
-                <div className="font-[500] text-fluid-sm">{name}</div>
+                <div className="font-medium text-fluid-sm">{name}</div>
                 <div className="text-paper-faint text-fluid-sm">{detail}</div>
               </div>
             ))}
