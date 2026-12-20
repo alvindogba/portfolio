@@ -1,4 +1,3 @@
-import { profile } from "@/lib/content";
 
 
 export default function Nav() {
@@ -7,8 +6,8 @@ export default function Nav() {
       <div className="container flex items-center justify-between min-h-[58px]">
        <img 
        src="/images/Logo.png"
-       width="120px"
-       height="100px"
+       width="80px"
+       
        />
         <nav className="flex gap-[26px] max-sm:gap-[14px]">
           <a href="#work"    className="text-fluid-sm text-paper-dim transition-colors duration-[180ms] ease-site hover:text-paper">Work</a>
